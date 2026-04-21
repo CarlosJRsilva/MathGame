@@ -21,9 +21,40 @@ namespace MathGame
     /// </summary>
     public partial class MainWindow : Window
     {
+
         public MainWindow()
         {
             InitializeComponent();
+            SetUpGame();
         }
+
+        private void SetUpGame()
+        {
+            List<string> animalEmoji = new List<string>
+            {
+                "🦁","🦁",
+                "🐘","🐘",
+                "🐶","🐶",
+                "🐱","🐱",
+                "🐦","🐦",
+                "🐟","🐟",
+                "🐴","🐴",
+                "🐻","🐻"
+            };
+
+            Random random = new Random();
+            foreach (TextBlock textBlock in mainGrid.Children.OfType<TextBlock>())
+            {
+                //adionando 16 emojis de animais aleatoriamente aos TextBlocks
+                //Um em cada TextBlock, garantindo que cada par de animais seja representado apenas uma vez
+                int index = random.Next(animalEmoji.Count);
+                string nextEmoji = animalEmoji[index];
+                textBlock.Text = nextEmoji;
+                animalEmoji.RemoveAt(index);
+
+
+            }
+        }
+
     }
 }

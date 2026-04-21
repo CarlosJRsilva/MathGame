@@ -10,6 +10,7 @@
 ## Resharper / Rider
 .idea/
 _ReSharper*/
+.vs/
 
 ## Pasta de pacotes do NuGet
 packages/
