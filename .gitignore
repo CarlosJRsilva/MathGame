@@ -1,0 +1,16 @@
+## Visual Studio Ignore
+[Ob]j/
+[Bb]in/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## Resharper / Rider
+.idea/
+_ReSharper*/
+
+## Pasta de pacotes do NuGet
+packages/
+*.nuget.props
+*.nuget.targets
