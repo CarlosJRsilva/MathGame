@@ -1,6 +1,7 @@
 ## Visual Studio Ignore
-[Ob]j/
 [Bb]in/
+[Dd]ebug/
+[Oo]bj/
 *.user
 *.suo
 *.userosscache
