@@ -21,7 +21,6 @@ namespace MathGame
     /// </summary>
     public partial class MainWindow : Window
     {
-
         public MainWindow()
         {
             InitializeComponent();
@@ -51,10 +50,52 @@ namespace MathGame
                 string nextEmoji = animalEmoji[index];
                 textBlock.Text = nextEmoji;
                 animalEmoji.RemoveAt(index);
-
-
             }
         }
 
+        // Variáveis para controlar a lógica de pares
+        private TextBlock? ultimoTextBlockClicado; // Guarda o último TextBlock do par
+        bool encontrandoPar = false;      // Indica se estamos à procura do segundo animal
+
+        /// <summary>
+        /// Manipula o evento de clique do Mouse em cada TextBlock de animal.
+        /// Gerencia a lógica de encontrar pares: faz desaparecer se coincidirem
+        /// ou reseta o primeiro se forem diferentes.
+        /// </summary>
+        /// <param name="sender">O TextBlock que foi clicado</param>
+        /// <param name="e">Dados do evento do Mouse</param>
+        private void TextBlock_MouseDown(object sender, MouseButtonEventArgs e)
+        {
+            TextBlock? textBlock = sender as TextBlock;
+
+            if (textBlock == null)
+                return;
+
+            if (!encontrandoPar)
+            {
+                // Primeiro clique
+                // Torna o animal invisível e guarda qual foi clicado
+                textBlock.Visibility = Visibility.Hidden; // Esconder o animal clicado
+                ultimoTextBlockClicado = textBlock;
+                encontrandoPar = true;
+            }
+            else if (ultimoTextBlockClicado != null && textBlock.Text == ultimoTextBlockClicado.Text)
+            {
+                // Segundo clique
+                // Se o texto (animal) coincidir, o segundo também desaparece
+                textBlock.Visibility = Visibility.Hidden;
+                encontrandoPar = false;
+            }
+            else
+            {
+                // Segundo clique
+                // Se não combinarem, o primeiro animal volta a ficar visível
+                if (ultimoTextBlockClicado != null)
+                {
+                    ultimoTextBlockClicado.Visibility = Visibility.Visible;
+                }
+                encontrandoPar = false;
+            }
+        }
     }
 }
